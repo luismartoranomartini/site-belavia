@@ -10,15 +10,9 @@
 
 
   var num0 = String(c.whatsapp || '').replace(/\D/g, '');
-  var w = document.getElementById('rodape-whats'), t = document.getElementById('rodape-tel'), i2 = document.getElementById('rodape-insta');
-  if (num0) {
-    w.href = 'https://wa.me/' + num0 + '?text=' + encodeURIComponent('Olá! Gostaria de agendar uma avaliação'); w.hidden = false;
-    t.href = 'tel:+' + num0; t.textContent = c.telefone || ('+' + num0); t.hidden = false;
-  }
   var tw = document.getElementById('topo-whats'), ti = document.getElementById('topo-insta');
-  if (num0) { tw.href = w.href; tw.hidden = false; }
+  if (num0) { tw.href = 'https://wa.me/' + num0 + '?text=' + encodeURIComponent('Olá! Gostaria de agendar uma avaliação'); tw.hidden = false; }
   if (c.instagram) { ti.href = 'https://instagram.com/' + encodeURIComponent(c.instagram); ti.hidden = false; }
-  if (c.instagram) { i2.href = 'https://instagram.com/' + encodeURIComponent(c.instagram); i2.hidden = false; }
 
   // Abas de tratamentos
   var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
