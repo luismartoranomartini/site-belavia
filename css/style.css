@@ -72,7 +72,9 @@ footer dl{margin:0}
 footer dt{font-weight:600}
 footer dd{margin:0 0 16px;color:var(--suave)}
 footer dd a{color:var(--preto);text-decoration:underline;text-underline-offset:3px}
-footer small{grid-column:1/-1;color:var(--suave)}
+footer small,footer .credito{grid-column:1/-1;color:var(--suave);text-align:center}
+footer .credito{margin:0;font-size:.85rem;max-width:none}
+footer .credito a{color:var(--preto);text-underline-offset:3px}
 #pausar{position:fixed;right:16px;bottom:16px;z-index:3;padding:9px 16px;border-radius:999px;border:1px solid var(--linha);background:rgba(243,232,224,.9);color:var(--preto);font:500 .85rem Figtree,sans-serif;cursor:pointer}
 @media (max-width:900px){
   .topo nav a:not(.botao):not(.rede){display:none}
