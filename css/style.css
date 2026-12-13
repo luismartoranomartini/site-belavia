@@ -91,7 +91,7 @@ footer .credito a{color:var(--preto);text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 main p,main h1,main h2,main h3{text-shadow:0 1px 14px rgba(232,213,200,.9)}
 
-/* Avaliações */
+/* Avaliações: carrossel sem movimento automático (troca instantânea, sem animação) */
 .aval-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
 .nota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;color:var(--suave)}
 .nota strong{font:400 2rem/1 Belleza,serif;color:var(--preto)}
@@ -99,12 +99,12 @@ main p,main h1,main h2,main h3{text-shadow:0 1px 14px rgba(232,213,200,.9)}
 .aval-ctrl{display:flex;gap:10px}
 .aval-ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--preto);background:transparent;color:var(--preto);font:400 1.6rem/1 Figtree,sans-serif;cursor:pointer;padding:0 0 4px}
 .aval-ctrl button:hover{background:var(--preto);color:var(--nude-claro)}
-.aval-trilho{list-style:none;margin:0;padding:4px 0;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.aval-trilho{list-style:none;margin:0;padding:4px 0;display:flex;flex-wrap:nowrap;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .aval-trilho::-webkit-scrollbar{display:none}
-.aval{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:rgba(243,232,224,.9);border:1px solid var(--linha);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
-.aval blockquote{margin:0;color:var(--preto);line-height:1.6;flex:1}
+.aval{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:rgba(243,232,224,.9);border:1px solid var(--linha);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box;min-width:0}
+.aval blockquote{margin:0;color:var(--preto);line-height:1.6;flex:1;overflow-wrap:anywhere}
 .aval .autor{margin:0;font-weight:600}
 .aval-fonte{margin:22px 0 0;color:var(--suave);font-size:.9rem}
 .aval-fonte a{color:var(--preto);text-underline-offset:3px}
 @media (max-width:900px){.aval{flex-basis:calc((100% - 20px)/2)}}
-@media (max-width:600px){.aval{flex-basis:86%}.aval-topo{align-items:flex-start;flex-direction:column}}
+@media (max-width:600px){.aval-trilho{gap:10px}.aval{flex-basis:calc((100% - 10px)/2);padding:16px 14px;gap:10px;border-radius:14px}.aval blockquote{font-size:.82rem;line-height:1.5}.aval .autor{font-size:.82rem}.estrelas{font-size:.8rem;letter-spacing:.06em}.aval-ctrl button{width:40px;height:40px}}
