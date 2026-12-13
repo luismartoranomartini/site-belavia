@@ -14,6 +14,26 @@
   if (num0) { tw.href = 'https://wa.me/' + num0 + '?text=' + encodeURIComponent('Olá! Gostaria de agendar uma avaliação'); tw.hidden = false; }
   if (c.instagram) { ti.href = 'https://instagram.com/' + encodeURIComponent(c.instagram); ti.hidden = false; }
 
+  // Carrossel de avaliações: avança sozinho, pausa com mouse/foco/toque e respeita "reduzir movimento"
+  (function () {
+    var tr = document.getElementById('aval-trilho');
+    if (!tr) return;
+    var cards = tr.children, pausado = false;
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function passo() { return cards[0].getBoundingClientRect().width + 20; }
+    function fim() { return tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; }
+    function ir(d) {
+      if (d > 0 && fim()) tr.scrollTo({ left: 0, behavior: reduz ? 'auto' : 'smooth' });
+      else if (d < 0 && tr.scrollLeft < 4) tr.scrollTo({ left: tr.scrollWidth, behavior: reduz ? 'auto' : 'smooth' });
+      else tr.scrollBy({ left: d * passo(), behavior: reduz ? 'auto' : 'smooth' });
+    }
+    document.getElementById('aval-prox').addEventListener('click', function () { ir(1); });
+    document.getElementById('aval-ant').addEventListener('click', function () { ir(-1); });
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { tr.addEventListener(e, function () { pausado = true; }, { passive: true }); });
+    ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { tr.addEventListener(e, function () { pausado = false; }, { passive: true }); });
+    if (!reduz) setInterval(function () { if (!pausado && !document.hidden) ir(1); }, 5500);
+  })();
+
   // Abas de tratamentos
   var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
   function select(tab, focus) {
