@@ -43,10 +43,6 @@ html {
   background: var(--nude);
   color-scheme: light;
 }
-::selection {
-  background-color: var(--campo);
-  color: black;
-}
 body {
   margin: 0;
   color: var(--preto);
@@ -650,16 +646,19 @@ main h3 {
 .sobre-historia {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: clamp(32px, 6vw, 88px);
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3vw, 36px);
+}
+.sobre-texto {
+  column-count: 2;
+  column-gap: clamp(20px, 3vw, 40px);
 }
 .sobre h2 {
   position: static;
   margin: 0;
 }
 .sobre-texto p {
-  max-width: 64ch;
+  max-width: none;
   margin: 0 0 1.15em;
   color: var(--suave);
   line-height: 1.75;
@@ -697,9 +696,8 @@ main h3 {
   .sobre {
     grid-template-columns: 1fr;
   }
-  .sobre-historia {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .sobre-texto {
+    column-count: 1;
   }
   .sobre-perfis {
     grid-template-columns: 1fr;
