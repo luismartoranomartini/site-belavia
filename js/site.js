@@ -29,6 +29,30 @@
     document.getElementById('aval-ant').addEventListener('click', function () { ir(-1); });
   })();
 
+  // Resultados: troca instantânea pelas setas e foto ampliada ao tocar
+  (function () {
+    var tr = document.getElementById('res-trilho');
+    if (!tr) return;
+    function passo() { return tr.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0); }
+    function fim() { return tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; }
+    function ir(d) {
+      if (d > 0 && fim()) tr.scrollTo({ left: 0, behavior: 'auto' });
+      else if (d < 0 && tr.scrollLeft < 4) tr.scrollTo({ left: tr.scrollWidth, behavior: 'auto' });
+      else tr.scrollBy({ left: d * passo(), behavior: 'auto' });
+    }
+    document.getElementById('res-prox').addEventListener('click', function () { ir(1); });
+    document.getElementById('res-ant').addEventListener('click', function () { ir(-1); });
+    var dlg = document.getElementById('ampliar'), img = document.getElementById('ampliar-img');
+    tr.addEventListener('click', function (e) {
+      var b = e.target.closest('.res-abrir');
+      if (!b || !dlg.showModal) return;
+      img.src = b.getAttribute('data-src'); img.alt = b.getAttribute('data-alt');
+      dlg.showModal();
+    });
+    document.getElementById('ampliar-fechar').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+
   // Abas de tratamentos
   var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
   function select(tab, focus) {
