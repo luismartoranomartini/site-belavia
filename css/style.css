@@ -39,6 +39,10 @@
 [hidden] {
   display: none !important;
 }
+::selection {
+  background-color: var(--campo);
+  color: black;
+}
 html {
   background: var(--nude);
   color-scheme: light;
