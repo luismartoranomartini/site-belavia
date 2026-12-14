@@ -43,6 +43,10 @@ html {
   background: var(--nude);
   color-scheme: light;
 }
+::selection {
+  background-color: var(--campo);
+  color: black;
+}
 body {
   margin: 0;
   color: var(--preto);
