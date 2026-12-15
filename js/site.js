@@ -90,11 +90,15 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nome = form.nome.value.trim();
+    var tel = form.telefone.value.trim();
+    var email = form.email.value.trim();
     link.hidden = true;
     if (!nome) { status.textContent = 'Escreva seu nome para continuar.'; form.nome.focus(); return; }
+    if (tel.replace(/\D/g, '').length < 10) { status.textContent = 'Informe um telefone com DDD, por exemplo (33) 90000-0000.'; form.telefone.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Informe um e-mail válido, por exemplo nome@exemplo.com.'; form.email.focus(); return; }
     var msg = 'Olá, meu nome é ' + nome + '. Quero agendar uma avaliação.' +
-      '\nInteresse: ' + form.interesse.value +
-      '\nMelhor período: ' + form.periodo.value +
+      '\nTelefone: ' + tel +
+      '\nE-mail: ' + email +
       (form.recado.value.trim() ? '\nRecado: ' + form.recado.value.trim() : '');
     var num = String(c.whatsapp || '').replace(/\D/g, '');
     if (!num) { status.textContent = 'O WhatsApp da clínica ainda não foi configurado.'; return; }
