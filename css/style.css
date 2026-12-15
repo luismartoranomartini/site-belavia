@@ -827,3 +827,7 @@ main h3 {
   left: 12px;
   top: calc(50% + 12px);
 }
+
+.perfil-foto{float:left;width:clamp(150px,19vw,240px);aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 32%;border-radius:20px;margin:0 clamp(16px,2vw,28px) 12px 0}
+.perfil::after{content:"";display:block;clear:both}
+@media (max-width:600px){.perfil-foto{width:42%}}
