@@ -822,3 +822,8 @@ main h3 {
     transition: none;
   }
 }
+.res-vert .res-depois {
+  right: auto;
+  left: 12px;
+  top: calc(50% + 12px);
+}
